@@ -1,0 +1,107 @@
+/* 整页翻译时插入的中文段落 */
+.ep-zh {
+  display: block !important;
+  margin: 4px 0 12px !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-left: 3px solid #b92b27 !important;
+  border-radius: 0 6px 6px 0 !important;
+  background: rgba(185, 43, 39, 0.07) !important;
+  color: #5f6b7a !important;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ep-zh {
+    background: rgba(185, 43, 39, 0.18) !important;
+    color: #b8c0cc !important;
+  }
+}
+
+/* 原文里的每个单词都可以点击查词 */
+.ep-word {
+  cursor: pointer !important;
+  border-radius: 2px !important;
+}
+
+.ep-word:hover {
+  background: rgba(185, 43, 39, 0.12) !important;
+  text-decoration: underline !important;
+}
+
+/* 原文里不在词表中的单词 */
+.ep-unknown-word {
+  color: #c2410c !important;
+}
+
+/* 标记过的单词：原文里显示为绿色 */
+.ep-word.ep-marked-word {
+  color: #1b7f3b !important;
+}
+
+/* 每段末尾的朗读按钮 */
+.ep-speak {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  margin: 0 0 0 6px !important;
+  padding: 1px 3px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  color: #636466 !important;
+  font: inherit !important;
+  line-height: 1 !important;
+  vertical-align: -2px !important;
+  cursor: pointer !important;
+  opacity: 0.75 !important;
+}
+
+.ep-speak:hover,
+.ep-speak.playing {
+  opacity: 1 !important;
+  background: rgba(185, 43, 39, 0.12) !important;
+  color: #b92b27 !important;
+}
+
+.ep-speak svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ep-word:hover {
+    background: rgba(255, 138, 130, 0.22) !important;
+  }
+
+  .ep-unknown-word {
+    color: #ffb86b !important;
+  }
+
+  .ep-word.ep-marked-word {
+    color: #7ec699 !important;
+  }
+
+  .ep-speak {
+    color: #a8adb3 !important;
+  }
+
+  .ep-speak:hover,
+  .ep-speak.playing {
+    background: rgba(255, 138, 130, 0.18) !important;
+    color: #ff8a82 !important;
+  }
+}

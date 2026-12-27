@@ -1,0 +1,16 @@
+# 临时测试文件、抓取的网页和截图（不要提交）
+/tmp/
+.workbuddy/
+
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+
+# 本地密钥与环境变量文件
+.env
+.env.*
+*.pem

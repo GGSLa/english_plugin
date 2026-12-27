@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Quora 阅读助手 - 设置</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: #f6f7f9;
+      color: #202124;
+      font: 15px/1.7 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      box-sizing: border-box;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 28px 28px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 { margin: 0 0 4px; font-size: 20px; }
+    h2 { margin: 28px 0 6px; font-size: 16px; }
+    p.hint { margin: 0 0 20px; color: #5f6b7a; font-size: 13px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 8px 10px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font: 14px -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    button {
+      padding: 8px 20px;
+      border: 0;
+      border-radius: 6px;
+      background: #b92b27;
+      color: #fff;
+      font: 600 14px -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #a32622; }
+    button.secondary { background: #fff; color: #b92b27; border: 1px solid #b92b27; }
+    button.secondary:hover { background: #fdf2f1; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #status { color: #1b7f3b; }
+    #status.err { color: #b92b27; }
+    a { color: #b92b27; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Quora 阅读助手</h1>
+    <p class="hint">翻译由 DeepSeek 提供，需要填写 API Key。没有的话去 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">这里</a>创建一个。</p>
+
+    <label for="apiKey">DeepSeek API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off">
+
+    <label for="model">模型</label>
+    <input id="model" type="text" placeholder="deepseek-chat">
+
+    <h2>朗读</h2>
+    <p class="hint">朗读固定使用火山引擎豆包语音合成 3.0（Seed TTS），必须填写 API Key；不填或请求失败时不会朗读。Key 去 <a href="https://console.volcengine.com/speech/new/setting/apikeys" target="_blank" rel="noopener">豆包语音控制台</a> 获取。</p>
+
+    <label for="ttsApiKey">Seed TTS API Key</label>
+    <input id="ttsApiKey" type="password" placeholder="火山引擎 API Key" autocomplete="off">
+
+    <label for="ttsVoice">音色 ID（留空 = 随机）</label>
+    <input id="ttsVoice" type="text" placeholder="留空则每次朗读随机选一个英文音色">
+    <p class="hint">留空时每次朗读会随机选一个英文音色；要固定音色就填 <a href="https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1" target="_blank" rel="noopener">TTS 3.0 音色列表</a> 里英文音色的 voice_type。</p>
+
+    <div class="actions">
+      <button id="save">保存</button>
+      <button id="testTts" class="secondary" type="button">测试朗读</button>
+      <span id="status"></span>
+    </div>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>

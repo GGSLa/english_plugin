@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Quora 阅读助手",
+  "description": "一键翻译整个 Quora 回答，并用简单的中文给出讲解。",
+  "version": "0.4.1",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://voice.cn-beijing.volces.com/*"
+  ],
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["tts-voices.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["merged_wordlist.txt"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}
